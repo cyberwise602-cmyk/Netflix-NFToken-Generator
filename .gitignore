@@ -1,0 +1,25 @@
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Sensitive data and local state files
+admin_config.json
+admin_sessions.json
+access_keys.json
+binance_config.json
+cookies_pool.json
+device_aliases.json
+device_limits.json
+history.json
+orders.json
+telegram_config.json
+trial_claims.json
+user_languages.json
+user_sessions.json
+input.txt
+.flask_secret
+app.log
+*.log

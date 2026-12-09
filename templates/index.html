@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neflix — Auto-Login & TV Activation</title>
+  <meta name="description" content="Instant Neflix auto-login link and TV activation — use your own cookies, nothing is saved.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css?v=3.1">
+  <link rel="icon" type="image/png" href="/static/img/Netflix.png">
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="logo-box">
+          <img src="/static/img/Netflix.png" alt="Neflix" class="logo-img">
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Neflix</h1>
+        </div>
+      </div>
+      <div class="header-right-actions">
+        <span class="private-session-pill" title="Cookies are never saved on the server">
+          Private • Not Saved
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View -->
+  <main class="simple-main-wrapper">
+    <div class="simple-activation-card">
+
+      <!-- Device Segmented Tabs -->
+      <div class="device-tabs-bar" role="tablist">
+        <button type="button" class="device-tab-btn" data-device="computer" id="tabComputer" role="tab">
+          <svg class="device-icon tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span data-i18n="tabComputer">Computer</span>
+        </button>
+
+        <button type="button" class="device-tab-btn" data-device="phone" id="tabPhone" role="tab">
+          <svg class="device-icon tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span data-i18n="tabPhone">Phone</span>
+        </button>
+
+        <button type="button" class="device-tab-btn active" data-device="tv" id="tabTv" role="tab">
+          <svg class="device-icon tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
+          <span data-i18n="tabTv">TV</span>
+        </button>
+      </div>
+
+      <!-- Card Body Content -->
+      <div class="simple-card-body">
+
+        <!-- Direct Cookie Input (Stateless, Not Saved) -->
+        <div class="direct-cookie-box">
+          <div class="direct-cookie-header">
+            <label for="cookieInput" class="direct-cookie-label">Your Netflix Cookie</label>
+            <div class="direct-cookie-tools">
+              <button type="button" class="btn-cookie-mini" id="btnPasteCookie">Paste</button>
+              <button type="button" class="btn-cookie-mini" id="btnClearCookie">Clear</button>
+            </div>
+          </div>
+          <textarea
+            id="cookieInput"
+            class="cookies-textarea"
+            rows="4"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Paste your cookie here (JSON, Netscape, or NetflixId=...). Nothing is saved."
+          ></textarea>
+        </div>
+
+        <!-- Generate Button -->
+        <button type="button" class="btn-generate-link" id="btnGenerateLink">
+          <span class="btn-spinner hidden" id="generateSpinner"></span>
+          <span id="btnGenerateLabel">Generate Link</span>
+        </button>
+
+        <!-- Primary Action Button: Open Netflix -->
+        <a href="#" target="_blank" class="btn-open-netflix disabled" id="btnOpenNetflix">
+          <svg class="btn-play-icon" id="btnPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span class="btn-label" id="btnOpenLabel" data-i18n="openNetflix">Open Netflix</span>
+        </a>
+
+        <!-- Dynamic Helper Note -->
+        <p class="simple-helper-note" id="simpleHelperNote" data-i18n="helperTv">
+          Paste your cookie, tap “Generate Link”, then tap “Open Netflix”.
+        </p>
+
+        <!-- Secondary Controls: QR Code -->
+        <div class="simple-secondary-controls">
+          <button type="button" class="control-text-btn" id="btnToggleQr" title="Show QR Code">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span data-i18n="btnShowQr">QR Code</span>
+          </button>
+        </div>
+
+        <!-- Collapsible QR Code Drawer -->
+        <div class="simple-qr-drawer hidden" id="qrDrawer">
+          <div class="qr-drawer-inner">
+            <div class="qr-loading-box" id="qrLoadingBox">
+              <span class="qr-pulse-dot"></span>
+              <span class="qr-loading-text">Generate a link first to see QR Code</span>
+            </div>
+            <img src="" alt="QR Code" class="qr-drawer-img hidden" id="qrDrawerImg">
+            <span class="qr-drawer-caption" data-i18n="qrScanHint">Scan with phone camera to open on mobile</span>
+          </div>
+        </div>
+
+        <!-- Inline Status/Error Banner -->
+        <div class="simple-alert-box hidden" id="simpleAlertBox">
+          <span id="simpleAlertMsg"></span>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <span class="footer-copy">Neflix — 2026</span>
+      <span>Private • Cookies Not Saved</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js?v=3.1"></script>
+</body>
+</html>
